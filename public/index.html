@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Web App</title>
+</head>
+<body>
+  <h1>Spotify Web App</h1>
+  <div id="status">Loading...</div>
+  <a href="/login" id="login-btn" style="display:none">Login with Spotify</a>
+  <a href="/logout" id="logout-btn" style="display:none">Logout</a>
+
+  <script>
+    fetch("/api/me")
+      .then(r => r.json())
+      .then(data => {
+        const status = document.getElementById("status");
+        if (data.loggedIn) {
+          status.textContent = `Logged in as ${data.displayName}`;
+          document.getElementById("logout-btn").style.display = "inline";
+        } else {
+          status.textContent = "Not logged in.";
+          document.getElementById("login-btn").style.display = "inline";
+        }
+      });
+  </script>
+</body>
+</html>
